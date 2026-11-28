@@ -133,7 +133,7 @@ const STORIES: Story[] = [
   {
     id: 'hot-streak', weight: 3, when: inSeason,
     who: (_l, p) => p.level === 'MLB' && !p.storyFx?.length,
-    run: (l, p) => { temp(l, p, 'Hot streak', randInt(14, 21), isPitcher(p) ? { stuff: 3, control: 2 } : { bat: 3 }); return { title: `${pname(p)} is locked in`, text: `${pname(p)} (${team(l, p)}) says he's seeing the ball as well as he ever has.` }; },
+    run: (l, p) => { temp(l, p, 'Hot streak', randInt(14, 21), isPitcher(p) ? { stuff: 3, control: 2 } : { bat: 3 }); return { title: `${pname(p)} is locked in`, text: isPitcher(p) ? `${pname(p)} (${team(l, p)}) says his stuff is as sharp as it's ever been and he's putting the ball exactly where he wants it.` : `${pname(p)} (${team(l, p)}) says he's seeing the ball as well as he ever has.` }; },
   },
   {
     id: 'slump', weight: 3, when: inSeason,
